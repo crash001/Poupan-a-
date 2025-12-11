@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Txuna Blog — Poupança & Notícias</title>
+  <meta name="description" content="Blog Txuna — notícias, guias e atualizações sobre o plano poupança Txuna (reembolso progressivo até 41%). Contacto via WhatsApp."/>
+  <meta name="theme-color" content="#0b6b6b"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root{
+      --accent:#0b6b6b;
+      --muted:#6b7280;
+      --bg:#f7fbfc;
+      --card:#fff;
+      --radius:12px;
+      --maxw:1150px;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:var(--bg); color:#072f2c; -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.6}
+    a{color:var(--accent); text-decoration:none}
+    .wrap{max-width:var(--maxw); margin:0 auto; padding:28px}
+    header{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#1fb6a5,var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+    nav{display:flex; gap:14px; align-items:center}
+    nav a{font-weight:600; color:var(--muted)}
+    .cta{background:var(--accent); color:#fff; padding:9px 12px; border-radius:10px; font-weight:700}
+    /* hero */
+    .hero{display:flex; gap:24px; align-items:stretch; margin-bottom:26px}
+    .hero-main{flex:1; background:linear-gradient(180deg,#ffffff,#f0fbfb); padding:28px; border-radius:var(--radius); box-shadow:0 8px 30px rgba(8,40,40,0.05)}
+    .hero-aside{width:320px; border-radius:var(--radius); overflow:hidden; box-shadow:0 8px 30px rgba(8,40,40,0.05)}
+    .hero-aside .img{height:100%; background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80'); background-size:cover; background-position:center; min-height:200px}
+    h1{margin:0 0 10px; font-size:28px}
+    .lead{color:var(--muted); margin:0 0 14px}
+    .hero-actions{display:flex; gap:10px}
+    .btn{padding:10px 12px; border-radius:10px; font-weight:700}
+    .btn-primary{background:var(--accent); color:white}
+    .btn-outline{border:1px solid rgba(11,107,107,0.12); background:transparent; color:var(--accent)}
+    /* layout blog */
+    .content{display:grid; grid-template-columns: 1fr 320px; gap:22px}
+    .posts{display:flex; flex-direction:column; gap:16px}
+    .post-card{background:var(--card); padding:18px; border-radius:10px; box-shadow:0 6px 20px rgba(8,40,40,0.04)}
+    .post-meta{color:var(--muted); font-size:13px; margin-bottom:8px}
+    .post-title{font-size:20px; margin:0 0 8px}
+    .excerpt{color:var(--muted); margin:0}
+    /* sidebar */
+    .sidebar .card{padding:16px; margin-bottom:16px; border-radius:10px; background:var(--card); box-shadow:0 6px 20px rgba(8,40,40,0.04)}
+    .widget-title{font-weight:800; margin-bottom:10px}
+    .category-list, .recent-list{list-style:none; padding:0; margin:0}
+    .category-list li, .recent-list li{margin-bottom:8px; color:var(--muted); font-size:14px}
+    /* single post view (placeholder) */
+    #singlePost{display:none}
+    .post-feature{height:300px; background-size:cover; background-position:center; border-radius:10px; margin-bottom:12px}
+    .meta-row{display:flex; gap:10px; align-items:center; color:var(--muted); font-size:14px}
+    /* footer */
+    footer{margin-top:28px; color:var(--muted); text-align:center; padding:18px 0}
+    /* client area compact */
+    .client-compact{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
+    .small-card{background:var(--card); padding:12px; border-radius:10px; box-shadow:0 6px 20px rgba(8,40,40,0.04); min-width:180px}
+    /* responsive */
+    @media (max-width:980px){
+      .content{grid-template-columns:1fr}
+      .hero{flex-direction:column}
+      .hero-aside{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- header -->
+    <header>
+      <div class="brand">
+        <div class="logo">TX</div>
+        <div>
+          <div style="font-weight:800">Txuna</div>
+          <div style="color:var(--muted); font-size:13px">Blog · Poupança & Guias</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home" onclick="showHome(event)">Início</a>
+        <a href="#blog" onclick="showHome(event)">Blog</a>
+        <a href="#client" onclick="openClientArea(event)">Área do Cliente</a>
+        <a href="#contact" onclick="scrollToContact(event)">Contacte</a>
+        <a class="cta" href="#contact" onclick="openWhatsAppRegister(event)">Criar Conta</a>
+      </nav>
+    </header>
+
+    <!-- hero -->
+    <section class="hero">
+      <div class="hero-main">
+        <h1>Txuna Blog — Guia de Poupança & Notícias</h1>
+        <p class="lead">Notícias, guias e atualizações sobre o plano poupança Txuna. Reembolso progressivo até 41% em três fases. Leia os artigos, informe-se e registe-se via WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact" onclick="openWhatsAppRegister(event)">Criar Conta</a>
+          <a class="btn btn-outline" href="#blog" onclick="showHome(event)">Ler Artigos</a>
+        </div>
+
+        <div class="client-compact" style="margin-top:18px">
+          <div class="small-card">
+            <div style="font-size:13px; color:var(--muted)">Suporte</div>
+            <div style="font-weight:800">877689341</div>
+            <div style="font-size:13px; color:var(--muted)">09:00 — 19:00</div>
+          </div>
+          <div class="small-card">
+            <div style="font-size:13px; color:var(--muted)">Próxima Parcela (exemplo)</div>
+            <div style="font-weight:800">15 Jan 2026</div>
+          </div>
+          <div class="small-card">
+            <div style="font-size:13px; color:var(--muted)">Reembolso acumulado</div>
+            <div style="font-weight:800">18.5%</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-aside">
+        <div class="img" aria-hidden="true"></div>
+      </aside>
+    </section>
+
+    <!-- content (blog + sidebar) -->
+    <div class="content" id="homeView">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0">Últimos artigos</h2>
+          <div style="color:var(--muted)">Categoria: Poupança</div>
+        </div>
+
+        <div class="posts" id="postList">
+          <!-- posts injected by JS -->
+        </div>
+
+        <!-- pagination simulation -->
+        <div style="display:flex; justify-content:center; margin-top:18px">
+          <button class="btn btn-outline" onclick="loadMore()">Carregar mais</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card">
+          <div class="widget-title">Pesquisar</div>
+          <input id="searchInput" type="search" placeholder="Pesquisar artigos..." style="width:100%; padding:10px; border-radius:8px; border:1px solid #e6eef0" oninput="filterPosts()" />
+        </div>
+
+        <div class="card">
+          <div class="widget-title">Categorias</div>
+          <ul class="category-list" id="catList"></ul>
+        </div>
+
+        <div class="card">
+          <div class="widget-title">Artigos recentes</div>
+          <ul class="recent-list" id="recentList"></ul>
+        </div>
+
+        <div class="card">
+          <div class="widget-title">Contacte</div>
+          <p class="muted">Whatsapp (QR) para registo e envio de documentos.</p>
+          <a class="btn btn-primary" href="#" onclick="openWhatsAppLink()">Abrir WhatsApp</a>
+          <div style="margin-top:10px; color:var(--muted)">Tel: <strong>877689341</strong></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- single post view -->
+    <div id="singlePost" style="margin-top:18px">
+      <a href="#" onclick="showHome(); return false" style="color:var(--accent)">← Voltar ao Blog</a>
+      <div class="post-card" id="singleContent" style="margin-top:12px">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <!-- area do cliente (mantido) -->
+    <section id="clientArea" style="margin-top:26px; display:none">
+      <h2>Área do Cliente — Painel (Demonstração)</h2>
+      <div style="display:grid; grid-template-columns:1fr 320px; gap:18px; margin-top:12px">
+        <div class="card">
+          <h4 style="margin:0 0 8px 0">Evolução do Saldo (simulação)</h4>
+          <div style="height:250px"><canvas id="balanceChart"></canvas></div>
+          <div style="margin-top:12px">
+            <h4 style="margin:0 0 6px 0">Histórico de Transacções</h4>
+            <table style="width:100%; border-collapse:collapse">
+              <thead><tr><th style="text-align:left; padding:6px; color:var(--muted)">Data</th><th style="text-align:left; padding:6px; color:var(--muted)">Descrição</th><th style="text-align:left; padding:6px; color:var(--muted)">Valor</th></tr></thead>
+              <tbody id="txSimple"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin:0 0 8px 0">Resumo</h4>
+          <div style="color:var(--muted)">Saldo Atual</div>
+          <div style="font-weight:800; font-size:20px">12,450</div>
+          <div style="margin-top:12px">
+            <a class="btn btn-primary" href="#" onclick="openWhatsAppForDocs(event)">Enviar Documentos (WhatsApp)</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- contact / register (simple) -->
+    <section id="contactSection" style="margin-top:26px">
+      <h2>Contacte / Criar Conta</h2>
+      <div style="display:grid; grid-template-columns:1fr 320px; gap:18px; margin-top:12px">
+        <div class="card">
+          <form id="regForm" onsubmit="return handleRegister(event)">
+            <label for="rname">Nome completo</label>
+            <input id="rname" required style="padding:10px; border-radius:8px; border:1px solid #e6eef0" />
+            <label style="margin-top:10px">Email</label>
+            <input id="remail" type="email" required style="padding:10px; border-radius:8px; border:1px solid #e6eef0" />
+            <label style="margin-top:10px">Telefone</label>
+            <input id="rphone" required style="padding:10px; border-radius:8px; border:1px solid #e6eef0" />
+            <label style="margin-top:10px">Montante</label>
+            <input id="ramount" required style="padding:10px; border-radius:8px; border:1px solid #e6eef0" />
+            <div style="margin-top:12px; display:flex; gap:10px">
+              <button class="btn btn-primary" type="submit">Submeter e Abrir WhatsApp</button>
+              <a class="btn btn-outline" href="https://wa.me/qr/6N7453FIRKGAI1" target="_blank">Abrir WhatsApp (QR)</a>
+            </div>
+            <div id="formMsg" style="margin-top:10px; color:var(--muted)"></div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h4>Suporte</h4>
+          <div style="color:var(--muted)">WhatsApp (QR) — use o link para enviar documentos.</div>
+          <div style="margin-top:8px; font-weight:800">877689341</div>
+          <div style="margin-top:12px">
+            <strong>Documentos</strong>
+            <ul style="padding-left:16px; color:var(--muted)">
+              <li>ID (frente/verso)</li>
+              <li>Comprovativo de morada</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- legal summary -->
+    <section style="margin-top:24px; background:#fff; padding:14px; border-radius:10px; box-shadow:0 6px 20px rgba(8,40,40,0.04)">
+      <h4 style="margin:0 0 8px 0">Termos – Resumo</h4>
+      <p style="margin:0; color:var(--muted)">Plano Txuna: reembolso progressivo até 41% em 3 fases. Percentuais são estimativas. KYC obrigatório via WhatsApp. Consulte contrato completo após registo.</p>
+    </section>
+
+    <footer>
+      <div style="margin-top:18px">© <span id="year"></span> Txuna · Blog · Suporte: <strong>877689341</strong></div>
+    </footer>
+  </div>
+
+<script>
+  // ---------- Dados de posts (fictícios) ----------
+  const posts = [
+    {id:1, title:'Como funciona o plano Poupança Txuna', date:'2025-11-01', category:'Guias', excerpt:'Explicação passo a passo do modelo de reembolso em 3 fases e dicas para escolher o seu plano.', img:'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=70', content:`<div class="post-feature" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1400&q=80')"></div>
+      <h2>Como funciona o plano Poupança Txuna</h2>
+      <p class="post-meta">Publicado em 1 Nov 2025 · Categoria: Guias</p>
+      <p>A Txuna oferece um modelo de poupança estruturado que devolve até 41% em três fases semestrais. Neste artigo explicamos como são calculadas as fases, prazos e condições contratuais. <strong>Nota:</strong> percentuais são estimativas.</p>
+      <h3>Dicas para escolher o plano</h3><p class="muted">Considere horizonte temporal, liquidez e o montante disponível.</p>`},
+    {id:2, title:'5 dicas para optimizar a sua poupança', date:'2025-10-20', category:'Dicas', excerpt:'Pequenas ações que amplificam os efeitos dos reembolsos progressivos.', img:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=70', content:`<h2>5 dicas para optimizar a sua poupança</h2><p class="post-meta">20 Out 2025 · Categoria: Dicas</p><ol><li>Defina metas claras</li><li>Escolha o plano adequado</li><li>Automatize o envio de fundos</li><li>Mantenha documentação actualizada</li><li>Consulte o extrato regularmente</li></ol>`},
+    {id:3, title:'Relatório trimestral — Novembro 2025 (simulado)', date:'2025-11-15', category:'Relatórios', excerpt:'Resumo do desempenho simulado para efeitos de demonstração.', img:'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=70', content:`<h2>Relatório trimestral (simulação)</h2><p class="post-meta">15 Nov 2025 · Categoria: Relatórios</p><p class="muted">Dados fictícios para demonstração: alocação, evolução do saldo e estimativas de reembolso.</p>`}
+  ];
+
+  // categories computed
+  const categories = [...new Set(posts.map(p=>p.category))];
+
+  // init lists
+  function initBlog(){
+    const postList = document.getElementById('postList');
+    postList.innerHTML = '';
+    posts.forEach(p=>{
+      const el = document.createElement('div');
+      el.className = 'post-card';
+      el.innerHTML = `
+        <div style="display:flex; gap:12px; align-items:flex-start">
+          <div style="width:140px; height:90px; background-image:url('${p.img}'); background-size:cover; background-position:center; border-radius:8px; flex-shrink:0"></div>
+          <div style="flex:1">
+            <div class="post-meta">${p.date} • ${p.category}</div>
+            <a href="#" class="post-title" onclick="openPost(${p.id}); return false">${p.title}</a>
+            <p class="excerpt">${p.excerpt}</p>
+          </div>
+        </div>`;
+      postList.appendChild(el);
+    });
+
+    // categories
+    const catList = document.getElementById('catList');
+    catList.innerHTML = '';
+    categories.forEach(c=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<a href="#" onclick="filterByCategory('${c}'); return false">${c}</a>`;
+      catList.appendChild(li);
+    });
+
+    // recent
+    const recentList = document.getElementById('recentList');
+    recentList.innerHTML = '';
+    posts.slice(0,5).forEach(r=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<a href="#" onclick="openPost(${r.id}); return false">${r.title}</a><div class="small" style="color:var(--muted)">${r.date}</div>`;
+      recentList.appendChild(li);
+    });
+  }
+
+  // open single post
+  function openPost(id){
+    const p = posts.find(x=>x.id===id);
+    if(!p) return;
+    document.getElementById('homeView').style.display='none';
+    document.getElementById('singlePost').style.display='block';
+    const container = document.getElementById('singleContent');
+    container.innerHTML = `<div style="background-image:url('${p.img}'); background-size:cover; background-position:center; height:260px; border-radius:8px; margin-bottom:12px"></div>` + p.content + `<div style="margin-top:18px;"><a class="btn btn-outline" href="#" onclick="showHome(); return false">Voltar</a> <a class="btn btn-primary" href="#" onclick="openWhatsAppRegister(); return false">Inscrever (WhatsApp)</a></div>`;
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function showHome(){
+    document.getElementById('singlePost').style.display='none';
+    document.getElementById('homeView').style.display='grid';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function filterByCategory(cat){
+    const postList = document.getElementById('postList');
+    postList.innerHTML = '';
+    posts.filter(p=>p.category===cat).forEach(p=>{
+      const el = document.createElement('div');
+      el.className='post-card';
+      el.innerHTML = `<div style="display:flex; gap:12px"><div style="width:140px; height:90px; background-image:url('${p.img}'); background-size:cover; border-radius:8px"></div><div><div class="post-meta">${p.date} • ${p.category}</div><a href="#" class="post-title" onclick="openPost(${p.id}); return false">${p.title}</a><p class="excerpt">${p.excerpt}</p></div></div>`;
+      postList.appendChild(el);
+    });
+  }
+
+  function filterPosts(){
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const postList = document.getElementById('postList');
+    postList.innerHTML = '';
+    posts.filter(p=> (p.title+p.excerpt+p.content).toLowerCase().includes(q)).forEach(p=>{
+      const el = document.createElement('div');
+      el.className='post-card';
+      el.innerHTML = `<div style="display:flex; gap:12px"><div style="width:140px; height:90px; background-image:url('${p.img}'); background-size:cover; border-radius:8px"></div><div><div class="post-meta">${p.date} • ${p.category}</div><a href="#" class="post-title" onclick="openPost(${p.id}); return false">${p.title}</a><p class="excerpt">${p.excerpt}</p></div></div>`;
+      postList.appendChild(el);
+    });
+  }
+
+  function loadMore(){
+    alert('Demonstração: não existem mais artigos de momento.');
+  }
+
+  // ---------- Client area charts (simulação) ----------
+  const fakeData = {
+    balanceHistory: { labels:['Jan','Fev','Mar','Abr','Mai','Jun'], values:[10000,10250,10500,10650,11000,12450] },
+    transactions: [
+      {date:'2025-01-05',desc:'Depósito inicial',value:'+10,000'},
+      {date:'2025-03-10',desc:'Reembolso Fase 1',value:'+350'},
+      {date:'2025-06-12',desc:'Reembolso Fase 2 (estim.)',value:'+400'}
+    ]
+  };
+
+  function openClientArea(e){
+    e && e.preventDefault && e.preventDefault();
+    document.getElementById('clientArea').style.display='block';
+    document.getElementById('contactSection').scrollIntoView({behavior:'smooth'});
+    setTimeout(initClientCharts,300);
+  }
+
+  function initClientCharts(){
+    // balance chart
+    const ctx = document.getElementById('balanceChart').getContext('2d');
+    if(window._balanceChart) { window._balanceChart.destroy(); }
+    window._balanceChart = new Chart(ctx, {
+      type:'line',
+      data:{ labels: fakeData.balanceHistory.labels, datasets:[{label:'Saldo (simulado)', data: fakeData.balanceHistory.values, fill:true, borderColor: '#0b6b6b', backgroundColor:'rgba(11,107,107,0.08)'}]},
+      options:{plugins:{legend:{display:false}}, responsive:true, maintainAspectRatio:false}
+    });
+
+    // tx table
+    const tbody = document.getElementById('txSimple');
+    tbody.innerHTML = '';
+    fakeData.transactions.forEach(t=>{
+      const tr = document.createElement('tr');
+  
